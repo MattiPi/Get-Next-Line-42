@@ -6,7 +6,8 @@
 /*   By: mpirozzi <mpirozzi@student.42firenze.it    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 12:24:03 by mpirozzi          #+#    #+#             */
-/*   Updated: 2026/12/05 12:24:21 by mpirozzi         ###   ########.fr       */
+/*   Updated: 2026/12/05 12:27:21 by mpirozzi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "get_next_line.h"

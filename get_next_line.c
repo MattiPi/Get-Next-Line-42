@@ -6,7 +6,13 @@
 /*   By: mpirozzi <mpirozzi@student.42firenze.it    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 12:23:47 by mpirozzi          #+#    #+#             */
-/*   Updated: 2026/12/05 12:23:48 by mpirozzi         ###   ########.fr       */
+/*   Updated: 2026/12/05 12:25:37 by mpirozzi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "get_next_line.h"
+
+char	*get_next_line(int fd)
+{
+
+}
