@@ -6,7 +6,7 @@
 /*   By: mpirozzi <mpirozzi@student.42firenze.it    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 12:24:03 by mpirozzi          #+#    #+#             */
-/*   Updated: 2026/12/05 19:47:35 by mpirozzi         ###   ########.fr       */
+/*   Updated: 2026/12/06 20:02:44 by mpirozzi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,18 +24,26 @@ size_t	ft_strlen(const char *s)
 	return (len);
 }
 
-char	*ft_join(const char *s1, const char *s2)
+char	*ft_strjoin(char *s1, char *s2)
 {
 	size_t	s1len;
 	size_t	s2len;
 	size_t	i;
 	char	*join;
 
-	s1len = gnl_strlen(s1);
-	s2len = gnl_strlen(s2);
+	if (!s1)
+	{
+		s1 = (char *)malloc(sizeof(char));
+		s1[0] = '\0';
+	}
+	s1len = ft_strlen(s1);
+	s2len = ft_strlen(s2);
 	join = (char *)malloc(sizeof(char) * (s1len + s2len + 1));
 	if (!join)
+	{
+		free(s1);
 		return (NULL);
+	}
 	i = 0;
 	while (s1[i])
 	{
@@ -49,6 +57,24 @@ char	*ft_join(const char *s1, const char *s2)
 		i++;
 	}
 	join[s1len + i] = '\0';
+	free(s1);
 	return (join);
 }
 
+char	*ft_strchr(char *s, int c)
+{
+	size_t	i;
+
+	if (!s)
+		return (NULL);
+	if (c == '\0')
+		return (s + ft_strlen(s));
+	i = 0;
+	while (s[i])
+	{
+		if (s[i] == c)
+			return ((char *)(s + i));
+		i++;
+	}
+	return (NULL);
+}
