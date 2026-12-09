@@ -6,7 +6,7 @@
 /*   By: mpirozzi <mpirozzi@student.42firenze.it    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 12:23:47 by mpirozzi          #+#    #+#             */
-/*   Updated: 2026/12/06 20:12:08 by mpirozzi         ###   ########.fr       */
+/*   Updated: 2026/12/09 15:22:54 by mpirozzi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,7 @@ char	*new_line(char *line)
 		return (NULL);
 	i++;
 	j = 0;
-	while(line[i])
+	while (line[i])
 		str[j++] = line[i++];
 	str[j] = '\0';
 	free(line);
