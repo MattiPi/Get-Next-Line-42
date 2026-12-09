@@ -6,7 +6,7 @@
 /*   By: mpirozzi <mpirozzi@student.42firenze.it    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 12:24:03 by mpirozzi          #+#    #+#             */
-/*   Updated: 2026/12/06 20:02:44 by mpirozzi         ###   ########.fr       */
+/*   Updated: 2026/12/09 15:33:35 by mpirozzi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,10 +24,21 @@ size_t	ft_strlen(const char *s)
 	return (len);
 }
 
+static void	ft_copy(char *dst, const char *src, size_t *i)
+{
+	size_t	j;
+
+	j = 0;
+	while (src && src[j])
+	{
+		dst[*i] = src[j];
+		(*i)++;
+		j++;
+	}
+}
+
 char	*ft_strjoin(char *s1, char *s2)
 {
-	size_t	s1len;
-	size_t	s2len;
 	size_t	i;
 	char	*join;
 
@@ -36,27 +47,16 @@ char	*ft_strjoin(char *s1, char *s2)
 		s1 = (char *)malloc(sizeof(char));
 		s1[0] = '\0';
 	}
-	s1len = ft_strlen(s1);
-	s2len = ft_strlen(s2);
-	join = (char *)malloc(sizeof(char) * (s1len + s2len + 1));
+	i = 0;
+	join = (char *)malloc(sizeof(char) * (ft_strlen(s1) + ft_strlen(s2) + 1));
 	if (!join)
 	{
 		free(s1);
 		return (NULL);
 	}
-	i = 0;
-	while (s1[i])
-	{
-		join[i] = s1[i];
-		i++;
-	}
-	i = 0;
-	while (s2[i])
-	{
-		join[s1len + i] = s2[i];
-		i++;
-	}
-	join[s1len + i] = '\0';
+	ft_copy(join, s1, &i);
+	ft_copy(join, s2, &i);
+	join[i] = '\0';
 	free(s1);
 	return (join);
 }
