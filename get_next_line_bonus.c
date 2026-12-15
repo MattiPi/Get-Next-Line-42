@@ -6,7 +6,7 @@
 /*   By: mpirozzi <mpirozzi@student.42firenze.it    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 22:47:17 by mpirozzi          #+#    #+#             */
-/*   Updated: 2026/12/09 15:23:54 by mpirozzi         ###   ########.fr       */
+/*   Updated: 2026/12/15 11:48:50 by mpirozzi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ char	*ft_get_line(int fd, char *line)
 	return (line);
 }
 
-char	*new_line(char *line)
+char	*ft_new_line(char *line)
 {
 	int		i;
 	int		j;
@@ -62,7 +62,7 @@ char	*new_line(char *line)
 	return (str);
 }
 
-char	*ft_get_next_line(char *line)
+char	*ft_next_line(char *line)
 {
 	int		i;
 	char	*str;
@@ -100,7 +100,7 @@ char	*get_next_line(int fd)
 	line[fd] = ft_get_line(fd, line[fd]);
 	if (!line[fd])
 		return (NULL);
-	next_line = ft_get_next_line(line[fd]);
-	line[fd] = new_line(line[fd]);
+	next_line = ft_next_line(line[fd]);
+	line[fd] = ft_new_line(line[fd]);
 	return (next_line);
 }
